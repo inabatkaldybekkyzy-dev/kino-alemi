@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио — жоба авторлары</title>
+  <meta name="description" content="Жоба авторларының портфолиосы: білімі, дағдылары, жетістіктері және жобадағы үлесі.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body data-page="portfolio">
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow" data-i18n="eyebrow">Жеке портфолио · резюме</p>
+      <h1 data-i18n="h1" style="font-size:clamp(1.8rem,4vw,2.6rem)">Жоба авторлары</h1>
+      <p class="lead" data-i18n="lead">«Медиа және кино әлемі» жобасын екі студент бірлесіп жасады. Төменде әр автордың білімі, дағдылары және жобадағы үлесі берілген.</p>
+      <p class="muted" id="pUni"></p>
+      <div class="hero-actions no-print">
+        <a class="btn" href="docs/portfolio.pdf" target="_blank" rel="noopener" data-i18n="pdf">Портфолио (PDF)</a>
+        <a class="btn btn--ghost" href="#contribution" data-i18n="btn2">Жобадағы үлес</a>
+      </div>
+      <div class="grid grid-2 people" id="people"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="contribution">
+    <div class="container">
+      <p class="eyebrow" data-i18n="c_eyebrow">Жобадағы үлес</p>
+      <h2 data-i18n="c_title">Кім не істеді?</h2>
+      <div class="grid grid-2" id="contrib"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <h3 data-i18n="tl_t">Әзірлеу кезеңдері</h3>
+        <ol class="timeline" data-i18n="tl">
+          <li><b>1-кезең.</b> Талаптарды талдау, тақырыпты келісу, сайт картасы</li>
+          <li><b>2-кезең.</b> Дизайн: түстер, қаріп, компоненттер (Light/Dark)</li>
+          <li><b>3-кезең.</b> HTML-беттер мен ортақ header/footer</li>
+          <li><b>4-кезең.</b> Интерактив: агент, чат-бот, кесте, тест</li>
+          <li><b>5-кезең.</b> AI-мультимедиа: суреттер, видео, музыка</li>
+          <li><b>6-кезең.</b> Аударма, Google сервистері, QR, форма</li>
+          <li><b>7-кезең.</b> Тестілеу (компьютер + смартфон), жариялау</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <p class="eyebrow" data-i18n="ai_eyebrow">Академиялық адалдық</p>
+      <h2 data-i18n="ai_title">Қолданылған AI құралдары мен негізгі промпттар</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="th1" style="cursor:default">AI құралы</th><th data-i18n="th2" style="cursor:default">Не үшін</th><th data-i18n="th3" style="cursor:default">Негізгі промпт</th></tr></thead>
+          <tbody>
+            <tr><td>Claude (Anthropic)</td><td data-i18n="r1">Сайт коды, мәтін, аударма</td><td style="white-space:normal"><div class="prompt">«АКТ емтихан талаптарына сай "Медиа және кино әлемі" тақырыбында 5 беттен тұратын үштілді сайт жаса: AI-агент, чат-бот, динамикалық кесте, тест, Light/Dark режимі»</div></td></tr>
+            <tr><td>Claude (Anthropic)</td><td data-i18n="r2">AI-постерлер (SVG)</td><td style="white-space:normal"><div class="prompt">«Кино жанрларына арналған 6 минималистік постерді SVG форматында сал: үнсіз кино, дала эпосы, фантастика, нуар, анимация, фестиваль»</div></td></tr>
+            <tr><td>Claude + FFmpeg</td><td data-i18n="r3">AI-трейлер (видео)</td><td style="white-space:normal"><div class="prompt">«Постерлерден 30 секундтық трейлер сценарийін жаз және FFmpeg арқылы титрлері бар видео құрастыр»</div></td></tr>
+            <tr><td>Claude + Python</td><td data-i18n="r4">AI-музыка (аудио)</td><td style="white-space:normal"><div class="prompt">«Кинотеатр атмосферасындағы баяу эмбиент әуенді NumPy арқылы синтездейтін код жаз (Am–F–C–G аккордтары)»</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top:.8rem" data-i18n="ai_note">AI ұсынған код пен мәтін тексеріліп, жобаға бейімделді.</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+window.PAGE_TITLE = { kk: "Портфолио — жоба авторлары", ru: "Портфолио — авторы проекта", en: "Portfolio — project authors" };
+window.PAGES = {
+  ru: {
+    eyebrow: "Личное портфолио · резюме", h1: "Авторы проекта",
+    lead: "Проект «Мир медиа и кино» выполнили вместе две студентки. Ниже — образование, навыки и вклад каждого автора.",
+    pdf: "Портфолио (PDF)", btn2: "Вклад в проект",
+    c_eyebrow: "Вклад в проект", c_title: "Кто что сделал?",
+    tl_t: "Этапы разработки",
+    tl: "<li><b>Этап 1.</b> Анализ требований, согласование темы, карта сайта</li><li><b>Этап 2.</b> Дизайн: цвета, шрифт, компоненты (Light/Dark)</li><li><b>Этап 3.</b> HTML-страницы и общий header/footer</li><li><b>Этап 4.</b> Интерактив: агент, чат-бот, таблица, тест</li><li><b>Этап 5.</b> AI-мультимедиа: изображения, видео, музыка</li><li><b>Этап 6.</b> Перевод, сервисы Google, QR, форма</li><li><b>Этап 7.</b> Тестирование (ПК + смартфон), публикация</li>",
+    ai_eyebrow: "Академическая честность", ai_title: "Использованные AI-инструменты и основные промпты",
+    th1: "AI-инструмент", th2: "Для чего", th3: "Основной промпт", r1: "Код сайта, текст, перевод", r2: "AI-постеры (SVG)", r3: "AI-трейлер (видео)", r4: "AI-музыка (аудио)",
+    ai_note: "Код и тексты, предложенные AI, проверены и адаптированы."
+  },
+  en: {
+    eyebrow: "Personal portfolio · CV", h1: "Project authors",
+    lead: "The “World of Media and Cinema” project was made by two students together. Below are each author's education, skills and contribution.",
+    pdf: "Portfolio (PDF)", btn2: "Contribution",
+    c_eyebrow: "Contribution", c_title: "Who did what?",
+    tl_t: "Development stages",
+    tl: "<li><b>Stage 1.</b> Requirements, topic approval, site map</li><li><b>Stage 2.</b> Design: colours, font, components (Light/Dark)</li><li><b>Stage 3.</b> HTML pages and shared header/footer</li><li><b>Stage 4.</b> Interactive: agent, chatbot, table, quiz</li><li><b>Stage 5.</b> AI multimedia: images, video, music</li><li><b>Stage 6.</b> Translation, Google services, QR, form</li><li><b>Stage 7.</b> Testing (desktop + phone), publishing</li>",
+    ai_eyebrow: "Academic integrity", ai_title: "AI tools used and key prompts",
+    th1: "AI tool", th2: "Purpose", th3: "Key prompt", r1: "Site code, text, translation", r2: "AI posters (SVG)", r3: "AI trailer (video)", r4: "AI music (audio)",
+    ai_note: "AI-suggested code and text were reviewed and adapted."
+  }
+};
+</script>
+<script src="js/layout.js"></script>
+<script>
+(function () {
+  const C = SITE_CONFIG;
+  const T = {
+    role: { kk: "1-курс студенті", ru: "Студентка 1 курса", en: "First-year student" },
+    edu: { kk: "Білімі", ru: "Образование", en: "Education" },
+    now: { kk: "2026 – қазір", ru: "2026 – наст. время", en: "2026 – present" },
+    school: { kk: "Жалпы орта білім (аттестат)", ru: "Общее среднее образование (аттестат)", en: "Secondary school certificate" },
+    skills: { kk: "Дағдылары", ru: "Навыки", en: "Skills" },
+    ach: { kk: "Оқу жетістіктері", ru: "Учебные достижения", en: "Achievements" },
+    did: { kk: "Атқарған жұмысы", ru: "Выполненная работа", en: "Work completed" }
+  };
+  // Әр автордың деректері (суреті, дағдылары, үлесі)
+  const PEOPLE = [
+    {
+      name: C.authors[0], photo: "img/inabat.jpg",
+      interest: { kk: "Веб-дизайн, кино және AI құралдарына қызығады.", ru: "Интересуется веб-дизайном, кино и AI-инструментами.", en: "Interested in web design, cinema and AI tools." },
+      skills: [["HTML / CSS", 80], ["JavaScript", 65], ["UI/UX, Figma", 75], ["AI tools", 85]],
+      ach: {
+        kk: ["АКТ пәнінен веб-жоба: 5 беттен тұратын үштілді сайт", "AI құралдарымен жұмыс: мәтін, код, сурет", "Ағылшын тілі: B1–B2 деңгей"],
+        ru: ["Веб-проект по ИКТ: трёхъязычный сайт из 5 страниц", "Работа с AI: текст, код, изображения", "Английский язык: B1–B2"],
+        en: ["ICT web project: a 5-page trilingual website", "Working with AI: text, code, images", "English: B1–B2"]
+      },
+      did: {
+        kk: ["Тақырыпты таңдау, сайт картасын (5 бет) жобалау", "Дизайн: түстер, қаріп, Light/Dark режимі", "HTML/CSS/JS арқылы беттерді жасау, адаптивті дизайн", "AI-агент, чат-бот, динамикалық кесте және тест логикасы", "Сайтты GitHub Pages-те жариялау"],
+        ru: ["Выбор темы и карта сайта (5 страниц)", "Дизайн: цвета, шрифт, режим Light/Dark", "Вёрстка HTML/CSS/JS, адаптивный дизайн", "Логика AI-агента, чат-бота, таблицы и теста", "Публикация сайта на GitHub Pages"],
+        en: ["Chose the topic and designed the 5-page site map", "Design: colours, font, Light/Dark mode", "Built pages in HTML/CSS/JS, responsive design", "Logic for the AI agent, chatbot, table and quiz", "Published the site on GitHub Pages"]
+      }
+    },
+    {
+      name: C.authors[1], photo: "img/zhanerke.jpg",
+      interest: { kk: "Медиа, сервис мәдениеті және контент жасауға қызығады.", ru: "Интересуется медиа, культурой сервиса и созданием контента.", en: "Interested in media, hospitality culture and content creation." },
+      skills: [["Google Workspace", 85], ["Video / Audio", 70], ["Copywriting", 80], ["AI tools", 80]],
+      ach: {
+        kk: ["АКТ пәнінен веб-жоба: аналитика және мультимедиа", "Google Workspace: Forms, Sheets, Slides", "Ағылшын тілі: B1–B2 деңгей"],
+        ru: ["Веб-проект по ИКТ: аналитика и мультимедиа", "Google Workspace: Forms, Sheets, Slides", "Английский язык: B1–B2"],
+        en: ["ICT web project: analytics and multimedia", "Google Workspace: Forms, Sheets, Slides", "English: B1–B2"]
+      },
+      did: {
+        kk: ["Кино туралы аналитикалық мәтін және APA дереккөздері", "AI-сурет, AI-видео және AI-музыка дайындау", "Орыс және ағылшын тілдеріне аударма", "Google сервистері, кері байланыс формасы, QR-код", "Тестілеу, есеп пен презентация дайындау"],
+        ru: ["Аналитический текст о кино и источники APA", "Подготовка AI-изображений, AI-видео и AI-музыки", "Перевод на русский и английский", "Сервисы Google, форма обратной связи, QR-код", "Тестирование, отчёт и презентация"],
+        en: ["Analytical text on cinema and APA sources", "Prepared AI images, AI video and AI music", "Translation into Russian and English", "Google services, feedback form, QR code", "Testing, report and presentation"]
+      }
+    }
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lang = () => getLang();
+  const list = arr => arr.map(x => `<li>${esc(x)}</li>`).join("");
+
+  function render() {
+    document.getElementById("pUni").textContent = L(C.university) + " · " + L(C.school);
+    document.getElementById("people").innerHTML = PEOPLE.map(p => `
+      <article class="card person">
+        <img src="${p.photo}" alt="${esc(L(p.name))}" width="640" height="800" loading="lazy">
+        <div class="person-body">
+          <h2>${esc(L(p.name))}</h2>
+          <p class="muted">${esc(L(T.role))} · ${esc(L(C.major))}. ${esc(L(p.interest))}</p>
+          <h3>🎓 ${esc(L(T.edu))}</h3>
+          <p class="small"><b>${esc(L(T.now))}</b><br>${esc(L(C.university))}, ${esc(L(C.school))}, ${esc(L(C.major))}</p>
+          <p class="small"><b>2026</b><br>${esc(L(T.school))}</p>
+          <h3>🛠️ ${esc(L(T.skills))}</h3>
+          ${p.skills.map(([n, v]) => `<div class="skill"><div class="skill-top"><span>${n}</span><span>${v}%</span></div><div class="skill-bar"><span style="width:${v}%"></span></div></div>`).join("")}
+          <h3>🏆 ${esc(L(T.ach))}</h3>
+          <ul class="small">${list(p.ach[lang()] || p.ach.kk)}</ul>
+        </div>
+      </article>`).join("");
+    document.getElementById("contrib").innerHTML = PEOPLE.map(p => `
+      <div class="card">
+        <div class="who"><img src="${p.photo}" alt="" width="56" height="56"><div><b>${esc(L(p.name))}</b><br><span class="muted small">${esc(L(T.did))}</span></div></div>
+        <ul>${list(p.did[lang()] || p.did.kk)}</ul>
+      </div>`).join("");
+  }
+  document.addEventListener("langchange", render);
+  render();
+})();
+</script>
+</body>
+</html>

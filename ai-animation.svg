@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<rect width="600" height="800" fill="#ffe8c7"/>
+<circle cx="480" cy="140" r="70" fill="#ffb347"/>
+<path d="M0 560 Q150 480 300 540 T600 520 V800 H0z" fill="#8fd694"/>
+<path d="M0 640 Q200 590 400 640 T600 630 V800 H0z" fill="#5bb870"/>
+<g transform="translate(300 420)">
+<ellipse cx="0" cy="80" rx="90" ry="100" fill="#6ec3f4"/>
+<circle cx="0" cy="-40" r="80" fill="#6ec3f4"/>
+<ellipse cx="-55" cy="-110" rx="18" ry="40" fill="#6ec3f4" transform="rotate(-20 -55 -110)"/>
+<ellipse cx="55" cy="-110" rx="18" ry="40" fill="#6ec3f4" transform="rotate(20 55 -110)"/>
+<circle cx="-28" cy="-48" r="22" fill="#fff"/><circle cx="28" cy="-48" r="22" fill="#fff"/>
+<circle cx="-24" cy="-44" r="11" fill="#1d2a3a"/><circle cx="32" cy="-44" r="11" fill="#1d2a3a"/>
+<circle cx="-20" cy="-48" r="4" fill="#fff"/><circle cx="36" cy="-48" r="4" fill="#fff"/>
+<path d="M-26 0 q26 24 52 0" stroke="#1d2a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="-50" cy="-10" r="10" fill="#ff8fa3" opacity=".7"/><circle cx="50" cy="-10" r="10" fill="#ff8fa3" opacity=".7"/>
+<ellipse cx="0" cy="90" rx="55" ry="60" fill="#c8e9fb"/>
+</g>
+<g fill="#fff"><ellipse cx="120" cy="150" rx="60" ry="22"/><ellipse cx="160" cy="135" rx="40" ry="22"/></g>
+<text x="300" y="730" font-family="Montserrat,Arial" font-weight="800" font-size="52" fill="#e2574c" text-anchor="middle">АНИМАЦИЯ</text>
+<text x="300" y="765" font-family="Montserrat,Arial" font-size="16" fill="#3b6e46" text-anchor="middle" letter-spacing="6">ОТБАСЫМЕН КӨРУГЕ</text>
+</svg>

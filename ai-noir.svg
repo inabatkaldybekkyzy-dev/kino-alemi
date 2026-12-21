@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<rect width="600" height="800" fill="#0c0c0e"/>
+<polygon points="600,0 600,800 260,800 420,0" fill="#f2f2f2" opacity=".08"/>
+<g fill="#f2f2f2" opacity=".85"><rect x="380" y="80" width="170" height="300"/></g>
+<g fill="#0c0c0e"><rect x="380" y="140" width="170" height="10"/><rect x="380" y="200" width="170" height="10"/><rect x="380" y="260" width="170" height="10"/><rect x="380" y="320" width="170" height="10"/><rect x="458" y="80" width="10" height="300"/></g>
+<g fill="#0c0c0e" stroke="#f2f2f2" stroke-width="0">
+<path d="M150 760 l25 -260 q-40 -20 -40 -70 l40 -60 q30 -20 70 0 l40 60 q0 50 -40 70 l25 260z" fill="#1d1d22"/>
+<ellipse cx="205" cy="335" rx="110" ry="22" fill="#1d1d22"/>
+<path d="M140 335 q10 -70 65 -75 q55 5 65 75z" fill="#1d1d22"/>
+<rect x="140" y="320" width="130" height="14" fill="#b3122e"/>
+</g>
+<path d="M320 560 q20 -30 60 -20" stroke="#f2f2f2" stroke-width="2" fill="none" opacity=".4"/>
+<circle cx="330" cy="470" r="3" fill="#ff5a6e"/>
+<text x="300" y="120" font-family="Georgia,serif" font-size="58" fill="#f2f2f2" text-anchor="start" x2="0" letter-spacing="2" transform="translate(-260 0)">НУАР</text>
+<text x="40" y="160" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#b3122e">детектив · 1940s</text>
+<text x="300" y="770" font-family="Arial" font-size="13" fill="#888" text-anchor="middle" letter-spacing="6">ЖАРЫҚ ПЕН КӨЛЕҢКЕ</text>
+</svg>

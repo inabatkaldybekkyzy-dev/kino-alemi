@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Байланыс — кері байланыс, Google сервистері, QR-код</title>
+  <meta name="description" content="Кері байланыс формасы, Google Maps, Forms, Sheets, Slides, QR-код және әлеуметтік желі сілтемелері.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body data-page="contact">
+<main id="main">
+  <section class="hero" style="padding-bottom:16px">
+    <div class="container">
+      <p class="eyebrow" data-i18n="eyebrow">Байланыс</p>
+      <h1 data-i18n="title">Пікіріңізді жазыңыз</h1>
+      <p class="lead" data-i18n="lead">Сайт туралы пікір қалдырыңыз, Google сервистеріндегі материалдарды қараңыз немесе QR-код арқылы сайтты телефоннан ашыңыз.</p>
+    </div>
+  </section>
+
+  <!-- FEEDBACK FORM -->
+  <section class="section" style="padding-top:24px">
+    <div class="container grid grid-2" style="align-items:start">
+      <form class="card" id="fbForm" novalidate>
+        <h2 data-i18n="f_title">Кері байланыс формасы</h2>
+        <div class="field"><label for="fbName" data-i18n="f_name">Аты-жөніңіз *</label><input id="fbName" name="name" autocomplete="off" placeholder="Мысалы: Айгерім" data-i18n-ph="ph_name"><div class="err"></div></div>
+        <div class="field"><label for="fbEmail" data-i18n="f_email">Электрондық пошта *</label><input id="fbEmail" name="email" type="email" autocomplete="off" placeholder="example@mail.kz"><div class="err"></div></div>
+        <div class="field"><label for="fbTopic" data-i18n="f_topic">Тақырып *</label>
+          <select id="fbTopic" name="topic">
+            <option value="" data-i18n="o0">— Таңдаңыз —</option>
+            <option value="film" data-i18n="o1">Фильм ұсыну</option>
+            <option value="site" data-i18n="o2">Сайт туралы пікір</option>
+            <option value="bug" data-i18n="o3">Қате туралы хабарлау</option>
+          </select><div class="err"></div></div>
+        <div class="field"><label for="fbRate" data-i18n="f_rate">Сайтты бағалаңыз</label>
+          <div class="chips" id="fbRate">
+            <button type="button" class="chip" data-v="1">★</button><button type="button" class="chip" data-v="2">★★</button><button type="button" class="chip" data-v="3">★★★</button><button type="button" class="chip" data-v="4">★★★★</button><button type="button" class="chip on" data-v="5">★★★★★</button>
+          </div></div>
+        <div class="field"><label for="fbMsg" data-i18n="f_msg">Хабарлама * (кемінде 10 таңба)</label><textarea id="fbMsg" name="msg" rows="4"></textarea><div class="err"></div></div>
+        <div class="field"><label class="check"><input type="checkbox" id="fbAgree"> <span data-i18n="f_agree">Деректерім тек оқу мақсатында өңделетінімен келісемін *</span></label><div class="err"></div></div>
+        <button class="btn" type="submit" data-i18n="f_send">Жіберу</button>
+        <p class="muted small" style="margin-top:.8rem" data-i18n="f_note">ℹ️ Оқу прототипі: хабарлама серверге шынайы жөнелтілмейді, тек форманың тексерілуі мен нәтижесі көрсетіледі. Үлгі деректермен толтырыңыз.</p>
+        <div id="fbResult" aria-live="polite"></div>
+      </form>
+
+      <div>
+        <div class="card" style="margin-bottom:1.25rem">
+          <h2 data-i18n="qr_title">QR-код</h2>
+          <div class="qr-box">
+            <img id="qrImg" alt="QR" width="200" height="200">
+            <div>
+              <p data-i18n="qr_p">Телефон камерасымен сканерлеп, сайтты ұялы телефоннан ашыңыз.</p>
+              <p class="small muted" style="word-break:break-all" id="qrUrl"></p>
+              <a class="btn btn--sm btn--ghost" id="qrDl" download="kino-alemi-qr.png" data-i18n="qr_dl">⬇ QR жүктеу</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="soc_title">Пайдалы ресурстар</h2>
+          <p class="muted small" data-i18n="soc_p">Тақырыптық және кәсіби кино ресурстары (жеке аккаунттар көрсетілмейді).</p>
+          <div class="social">
+            <a class="btn btn--sm btn--ghost" href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb</a>
+            <a class="btn btn--sm btn--ghost" href="https://letterboxd.com/" target="_blank" rel="noopener">Letterboxd</a>
+            <a class="btn btn--sm btn--ghost" href="https://kazakhfilm.kz/" target="_blank" rel="noopener">Қазақфильм</a>
+            <a class="btn btn--sm btn--ghost" href="https://www.youtube.com/results?search_query=kazakhfilm" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn btn--sm btn--ghost" href="https://www.festival-cannes.com/" target="_blank" rel="noopener">Cannes</a>
+            <a class="btn btn--sm btn--ghost" id="tgLink" target="_blank" rel="noopener">Telegram-бот</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE SERVICES -->
+  <section class="section section--alt" id="google">
+    <div class="container">
+      <p class="eyebrow" data-i18n="g_eyebrow">Google сервистерімен интеграция</p>
+      <h2 data-i18n="g_title">Карта, сауалнама, кесте және презентация</h2>
+      <div class="grid grid-2" style="margin-top:1.25rem">
+        <div><h3 data-i18n="gm">📍 Google Maps: «Қазақфильм» киностудиясы</h3><div class="embed" id="emMap"></div></div>
+        <div><h3 data-i18n="gf">📝 Google Forms: көрермен сауалнамасы</h3><div class="embed" id="emForm"></div></div>
+        <div><h3 data-i18n="gs">📊 Google Sheets: фильмдер базасы</h3><div class="embed" id="emSheet"></div></div>
+        <div><h3 data-i18n="gp">🖥️ Google Slides: жоба презентациясы</h3><div class="embed" id="emSlides"></div></div>
+      </div>
+      <p style="margin-top:1.25rem"><a class="btn btn--ghost" id="gSite" target="_blank" rel="noopener" data-i18n="gsite">🌐 Google Sites нұсқасы →</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+window.PAGE_TITLE = { kk: "Байланыс — кері байланыс, Google сервистері, QR-код", ru: "Контакты — обратная связь, сервисы Google, QR-код", en: "Contact — feedback, Google services, QR code" };
+window.PAGES = {
+  ru: {
+    eyebrow: "Контакты", title: "Оставьте отзыв", lead: "Оставьте отзыв о сайте, посмотрите материалы в сервисах Google или откройте сайт на телефоне по QR-коду.",
+    f_title: "Форма обратной связи", f_name: "Ваше имя *", ph_name: "Например: Айгерим", f_email: "Электронная почта *", f_topic: "Тема *",
+    o0: "— Выберите —", o1: "Посоветовать фильм", o2: "Отзыв о сайте", o3: "Сообщить об ошибке", f_rate: "Оцените сайт",
+    f_msg: "Сообщение * (не менее 10 символов)", f_agree: "Согласен(на) на обработку данных в учебных целях *", f_send: "Отправить",
+    f_note: "ℹ️ Учебный прототип: сообщение не отправляется на сервер, показываются только проверка формы и результат. Используйте примерные данные.",
+    qr_title: "QR-код", qr_p: "Отсканируйте камерой телефона, чтобы открыть сайт на смартфоне.", qr_dl: "⬇ Скачать QR",
+    soc_title: "Полезные ресурсы", soc_p: "Тематические и профессиональные киноресурсы (личные аккаунты не указываются).",
+    g_eyebrow: "Интеграция с сервисами Google", g_title: "Карта, опрос, таблица и презентация",
+    gm: "📍 Google Maps: киностудия «Казахфильм»", gf: "📝 Google Forms: опрос зрителей", gs: "📊 Google Sheets: база фильмов", gp: "🖥️ Google Slides: презентация проекта", gsite: "🌐 Версия в Google Sites →"
+  },
+  en: {
+    eyebrow: "Contact", title: "Share your feedback", lead: "Leave feedback about the site, browse the materials in Google services, or open the site on your phone via the QR code.",
+    f_title: "Feedback form", f_name: "Your name *", ph_name: "e.g. Aigerim", f_email: "Email *", f_topic: "Topic *",
+    o0: "— Choose —", o1: "Suggest a film", o2: "Feedback on the site", o3: "Report a bug", f_rate: "Rate the site",
+    f_msg: "Message * (at least 10 characters)", f_agree: "I agree that my data is processed for study purposes only *", f_send: "Send",
+    f_note: "ℹ️ Study prototype: the message is not actually sent to a server; only validation and the result are shown. Please use sample data.",
+    qr_title: "QR code", qr_p: "Scan with your phone camera to open the site on mobile.", qr_dl: "⬇ Download QR",
+    soc_title: "Useful resources", soc_p: "Topical and professional film resources (no personal accounts).",
+    g_eyebrow: "Google services integration", g_title: "Map, survey, sheet and slides",
+    gm: "📍 Google Maps: Kazakhfilm studio", gf: "📝 Google Forms: viewer survey", gs: "📊 Google Sheets: film database", gp: "🖥️ Google Slides: project presentation", gsite: "🌐 Google Sites version →"
+  }
+};
+Object.assign(STR, {
+  e_name: { kk: "Атыңызды жазыңыз (кемінде 2 әріп).", ru: "Введите имя (минимум 2 буквы).", en: "Enter your name (at least 2 letters)." },
+  e_email: { kk: "Дұрыс email енгізіңіз (мысалы: name@mail.kz).", ru: "Введите корректный email (например: name@mail.kz).", en: "Enter a valid email (e.g. name@mail.kz)." },
+  e_topic: { kk: "Тақырыпты таңдаңыз.", ru: "Выберите тему.", en: "Choose a topic." },
+  e_msg: { kk: "Хабарлама кемінде 10 таңбадан тұруы керек.", ru: "Сообщение должно содержать не менее 10 символов.", en: "The message must be at least 10 characters." },
+  e_agree: { kk: "Келісім белгісін қойыңыз.", ru: "Отметьте согласие.", en: "Please tick the consent box." },
+  ok_title: { kk: "✓ Рақмет, {n}! Форма сәтті тексерілді.", ru: "✓ Спасибо, {n}! Форма успешно проверена.", en: "✓ Thank you, {n}! The form passed validation." },
+  ok_sum: { kk: "Тақырып: {t} · Баға: {r}/5 · {c} таңба", ru: "Тема: {t} · Оценка: {r}/5 · {c} символов", en: "Topic: {t} · Rating: {r}/5 · {c} characters" },
+  ok_note: { kk: "Хабарлама шынайы жөнелтілген жоқ (оқу прототипі).", ru: "Сообщение не было реально отправлено (учебный прототип).", en: "The message was not actually sent (study prototype)." },
+  em_ph: { kk: "Бұл сервисті қосу үшін Google-да «Жариялау» (Publish to web / Embed) сілтемесін алып, <code>js/config.js</code> файлындағы <code>{k}</code> өрісіне қойыңыз.", ru: "Чтобы подключить сервис, получите в Google ссылку «Опубликовать» (Publish to web / Embed) и вставьте её в поле <code>{k}</code> файла <code>js/config.js</code>.", en: "To connect this service, get the “Publish to web / Embed” link in Google and paste it into the <code>{k}</code> field in <code>js/config.js</code>." },
+  em_open: { kk: "Жаңа терезеде ашу ↗", ru: "Открыть в новом окне ↗", en: "Open in a new tab ↗" }
+});
+</script>
+<script src="js/layout.js"></script>
+<script>
+(function () {
+  const C = SITE_CONFIG, $ = id => document.getElementById(id);
+
+  /* ---------- Кері байланыс формасы: валидация ---------- */
+  let rate = 5;
+  $("fbRate").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    rate = +b.dataset.v; $("fbRate").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+  });
+  const rules = {
+    fbName: v => v.trim().length >= 2 || "e_name",
+    fbEmail: v => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) || "e_email",
+    fbTopic: v => !!v || "e_topic",
+    fbMsg: v => v.trim().length >= 10 || "e_msg"
+  };
+  function check(id) {
+    const el = $(id), f = el.closest(".field");
+    const res = id === "fbAgree" ? (el.checked || "e_agree") : rules[id](el.value);
+    f.classList.toggle("invalid", res !== true);
+    f.querySelector(".err").textContent = res === true ? "" : t(res);
+    return res === true;
+  }
+  Object.keys(rules).forEach(id => $(id).addEventListener("blur", () => check(id)));
+  $("fbForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const ok = [...Object.keys(rules), "fbAgree"].map(check).every(Boolean);
+    if (!ok) { $("fbResult").innerHTML = ""; $("fbForm").querySelector(".invalid input, .invalid select, .invalid textarea")?.focus(); return; }
+    const topic = $("fbTopic").selectedOptions[0].textContent;
+    $("fbResult").innerHTML = `<div class="notice notice--ok" style="margin-top:1rem"><b>${t("ok_title").replace("{n}", $("fbName").value.trim().replace(/[<>&]/g, ""))}</b><br>
+      ${t("ok_sum").replace("{t}", topic).replace("{r}", rate).replace("{c}", $("fbMsg").value.trim().length)}<br><span class="small">${t("ok_note")}</span></div>`;
+    $("fbForm").reset(); rate = 5;
+  });
+
+  /* ---------- QR-код ---------- */
+  const url = C.siteUrl || location.href.replace(/contact\.html.*$/, "");
+  const qr = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data=" + encodeURIComponent(url);
+  $("qrImg").src = qr; $("qrDl").href = qr; $("qrUrl").textContent = url;
+  $("tgLink").href = "https://t.me/" + C.telegramBot;
+
+  /* ---------- Google сервистері ---------- */
+  function embed(boxId, src, key, h) {
+    const box = $(boxId);
+    box.innerHTML = src
+      ? `<iframe src="${src}" loading="lazy" style="height:${h || 360}px" allowfullscreen title="${key}"></iframe>`
+      : `<div class="placeholder"><b>${key}</b><p class="small muted" style="margin:0">${t("em_ph").replace("{k}", key)}</p></div>`;
+  }
+  function renderEmbeds() {
+    embed("emMap", "https://www.google.com/maps?q=" + encodeURIComponent(C.googleMapQuery) + "&output=embed", "googleMapQuery");
+    embed("emForm", C.googleForm, "googleForm");
+    embed("emSheet", C.googleSheet, "googleSheet");
+    embed("emSlides", C.googleSlides, "googleSlides");
+    const gs = $("gSite");
+    if (C.googleSite) { gs.href = C.googleSite; gs.hidden = false; } else gs.hidden = true;
+  }
+  document.addEventListener("langchange", () => {
+    renderEmbeds();
+    document.querySelectorAll(".field.invalid").forEach(f => { const el = f.querySelector("input,select,textarea"); if (el) check(el.id); });
+  });
+})();
+</script>
+</body>
+</html>
