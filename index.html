@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Медиа және кино әлемі — Басты бет</title>
+  <meta name="description" content="Фильмдер, актерлер мен рейтингтер туралы AI-компоненттері бар мультимедиалық сайт.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body data-page="home">
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="h_eyebrow">АКТ емтихан жобасы · 2026</p>
+        <h1 data-i18n="h_title">Медиа және кино әлемі</h1>
+        <p class="lead" data-i18n="h_lead">Фильмдер, актерлер мен рейтингтер туралы мультимедиалық сайт. AI-агент кино жаңалықтарын талдайды, ал чат-бот бүгін кешке қандай фильм көру керегін таңдауға көмектеседі.</p>
+        <div class="hero-actions">
+          <a class="btn" href="interactive.html#agent" data-i18n="h_btn1">🎬 Фильм таңдау</a>
+          <a class="btn btn--ghost" href="about.html" data-i18n="h_btn2">Кино туралы оқу</a>
+        </div>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <img src="img/hero.svg" alt="AI-иллюстрация: кинопроектор жарығы және кинолента" width="640" height="800">
+      </figure>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section section--alt" style="padding:40px 0">
+    <div class="container stats">
+      <div class="stat reveal"><b>1895</b><span data-i18n="s1">Алғашқы ақылы кинопоказ (Париж)</span></div>
+      <div class="stat reveal"><b>$33,9 <span data-i18n="bn">млрд</span></b><span data-i18n="s2">Әлемдік кинопрокат, 2023 ж.</span></div>
+      <div class="stat reveal"><b>301,6 <span data-i18n="mn">млн</span></b><span data-i18n="s3">Netflix жазылушылары, 2024 ж. соңы</span></div>
+      <div class="stat reveal"><b>1934</b><span data-i18n="s4">«Қазақфильм» студиясының негізі қаланды</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow" data-i18n="f_eyebrow">Сайт мүмкіндіктері</p>
+      <h2 data-i18n="f_title">Не істей аласыз?</h2>
+      <div class="grid grid-3" style="margin-top:1.5rem">
+        <a class="card reveal" href="interactive.html#agent"><div class="ico">🤖</div><h3 data-i18n="c1t">AI-агент</h3><p class="muted" data-i18n="c1p">Талғамыңыз бойынша фильм ұсынады және кино жаңалықтарын жіктеп, статистика шығарады.</p></a>
+        <a class="card reveal" href="interactive.html#chat"><div class="ico">💬</div><h3 data-i18n="c2t">Чат-бот</h3><p class="muted" data-i18n="c2p">Жанр, көңіл-күй немесе актер туралы сұраңыз — бот фильм таңдауға көмектеседі.</p></a>
+        <a class="card reveal" href="interactive.html#table"><div class="ico">📊</div><h3 data-i18n="c3t">Фильмдер кестесі</h3><p class="muted" data-i18n="c3p">Іздеу, сұрыптау, сүзгілеу, жаңа фильм қосу және CSV-ге экспорттау.</p></a>
+        <a class="card reveal" href="interactive.html#quiz"><div class="ico">🎯</div><h3 data-i18n="c4t">Кино-тест</h3><p class="muted" data-i18n="c4p">10 сұрақ арқылы кино тарихын қаншалықты білетініңізді тексеріңіз.</p></a>
+        <a class="card reveal" href="about.html"><div class="ico">📈</div><h3 data-i18n="c5t">Аналитика</h3><p class="muted" data-i18n="c5p">Әлемдік прокат, стриминг және қазақ киносы туралы деректер мен талдау.</p></a>
+        <a class="card reveal" href="contact.html"><div class="ico">🌐</div><h3 data-i18n="c6t">Google сервистері</h3><p class="muted" data-i18n="c6p">Карта, сауалнама, кесте мен презентация, QR-код және кері байланыс.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI GALLERY -->
+  <section class="section section--alt" id="gallery">
+    <div class="container">
+      <p class="eyebrow"><span data-i18n="g_eyebrow">AI-галерея</span> <span class="badge-ai">AI</span></p>
+      <h2 data-i18n="g_title">Кино жанрларының AI-постерлері</h2>
+      <p class="lead" data-i18n="g_lead">Әр постер жанрдың көңіл-күйін бейнелейді. Суреттер Claude (Anthropic) AI-модельмен SVG векторлық графика ретінде жасалып, қолмен тексерілді. Үлкейту үшін суретті басыңыз.</p>
+      <div class="gallery" style="margin-top:1.5rem">
+        <figure><img src="img/ai-silent.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g1">Үнсіз кино дәуірі</figcaption></figure>
+        <figure><img src="img/ai-steppe.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g2">Дала эпосы</figcaption></figure>
+        <figure><img src="img/ai-scifi.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g3">Ғылыми фантастика</figcaption></figure>
+        <figure><img src="img/ai-noir.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g4">Нуар және детектив</figcaption></figure>
+        <figure><img src="img/ai-animation.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g5">Анимация</figcaption></figure>
+        <figure><img src="img/ai-festival.svg" alt="" loading="lazy" width="600" height="800"><figcaption data-i18n="g6">Кинофестиваль</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><div><img alt=""><p></p></div></div>
+
+  <!-- AI VIDEO + AI MUSIC -->
+  <section class="section" id="media">
+    <div class="container">
+      <p class="eyebrow"><span data-i18n="m_eyebrow">Мультимедиа</span> <span class="badge-ai">AI</span></p>
+      <h2 data-i18n="m_title">AI-трейлер және AI-саундтрек</h2>
+      <div class="media-grid" style="margin-top:1.5rem">
+        <div class="card">
+          <h3 data-i18n="v_title">🎞️ AI-видео: «Кино әлемі» трейлері</h3>
+          <video controls preload="metadata" poster="img/video-poster.jpg">
+            <source src="media/ai-trailer.mp4" type="video/mp4">
+          </video>
+          <p class="muted small" style="margin-top:.7rem" data-i18n="v_note">Сценарий, кадрлар және титрлер AI (Claude) көмегімен жасалып, FFmpeg арқылы видеоға жинақталды. Ойнату үшін ▶ батырмасын басыңыз.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="a_title">🎵 AI-музыка: «Экран жарығы»</h3>
+          <p class="muted small" data-i18n="a_note">AI жазған алгоритммен синтезделген эмбиент-саундтрек (Python/NumPy). Дыбыс автоматты қосылмайды.</p>
+          <audio id="audio" preload="metadata" src="media/ai-music.mp3"></audio>
+          <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="player">
+            <button class="btn btn--sm" id="aPlay" type="button" data-i18n="a_play">▶ Ойнату</button>
+            <button class="btn btn--sm btn--ghost" id="aStop" type="button" data-i18n="a_stop">■ Тоқтату</button>
+            <div class="progress" id="aProg"><span></span></div>
+            <span class="small muted" id="aTime">0:00</span>
+          </div>
+          <label for="aVol" style="margin-top:1rem" data-i18n="a_vol">Дыбыс деңгейі</label>
+          <input type="range" id="aVol" min="0" max="1" step="0.05" value="0.7" style="padding:0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container" style="text-align:center">
+      <h2 data-i18n="cta_t">Бүгін не көреміз?</h2>
+      <p class="lead" style="margin-inline:auto" data-i18n="cta_p">AI-агентке жанр мен көңіл-күйіңізді айтыңыз — ол 23 фильмнің ішінен ең қолайлы үшеуін іріктеп береді.</p>
+      <a class="btn" href="interactive.html#agent" data-i18n="cta_b">Агентті іске қосу →</a>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+window.PAGE_TITLE = { kk: "Медиа және кино әлемі — Басты бет", ru: "Мир медиа и кино — Главная", en: "World of Media & Cinema — Home" };
+window.PAGES = {
+  ru: {
+    h_eyebrow: "Экзаменационный проект по ИКТ · 2026", h_title: "Мир медиа и кино",
+    h_lead: "Мультимедийный сайт о фильмах, актёрах и рейтингах. AI-агент анализирует новости кино, а чат-бот помогает выбрать фильм на вечер.",
+    h_btn1: "🎬 Подобрать фильм", h_btn2: "Читать о кино",
+    s1: "Первый платный киносеанс (Париж)", s2: "Мировой кинопрокат, 2023 г.", s3: "Подписчики Netflix, конец 2024 г.", s4: "Основана студия «Казахфильм»", bn: "млрд", mn: "млн",
+    f_eyebrow: "Возможности сайта", f_title: "Что можно сделать?",
+    c1t: "AI-агент", c1p: "Подбирает фильм по вашим вкусам, классифицирует новости кино и выводит статистику.",
+    c2t: "Чат-бот", c2p: "Спросите про жанр, настроение или актёра — бот поможет выбрать фильм.",
+    c3t: "Таблица фильмов", c3p: "Поиск, сортировка, фильтры, добавление фильма и экспорт в CSV.",
+    c4t: "Кино-тест", c4p: "Проверьте знание истории кино за 10 вопросов.",
+    c5t: "Аналитика", c5p: "Данные и анализ: мировой прокат, стриминг и казахское кино.",
+    c6t: "Сервисы Google", c6p: "Карта, опрос, таблица и презентация, QR-код и обратная связь.",
+    g_eyebrow: "AI-галерея", g_title: "AI-постеры киножанров",
+    g_lead: "Каждый постер передаёт настроение жанра. Изображения созданы AI-моделью Claude (Anthropic) как векторная SVG-графика и проверены вручную. Нажмите, чтобы увеличить.",
+    g1: "Эпоха немого кино", g2: "Степной эпос", g3: "Научная фантастика", g4: "Нуар и детектив", g5: "Анимация", g6: "Кинофестиваль",
+    m_eyebrow: "Мультимедиа", m_title: "AI-трейлер и AI-саундтрек",
+    v_title: "🎞️ AI-видео: трейлер «Мир кино»",
+    v_note: "Сценарий, кадры и титры созданы с помощью AI (Claude) и собраны в видео через FFmpeg. Нажмите ▶ для воспроизведения.",
+    a_title: "🎵 AI-музыка: «Свет экрана»", a_note: "Эмбиент-саундтрек, синтезированный алгоритмом, написанным AI (Python/NumPy). Звук не включается автоматически.",
+    a_play: "▶ Играть", a_stop: "■ Стоп", a_vol: "Громкость",
+    cta_t: "Что посмотрим сегодня?", cta_p: "Расскажите AI-агенту о жанре и настроении — он выберет три лучших фильма из 23.", cta_b: "Запустить агента →"
+  },
+  en: {
+    h_eyebrow: "ICT exam project · 2026", h_title: "World of Media & Cinema",
+    h_lead: "A multimedia site about films, actors and ratings. An AI agent analyses film news, and a chatbot helps you pick something to watch tonight.",
+    h_btn1: "🎬 Find a film", h_btn2: "Read about cinema",
+    s1: "First paid film screening (Paris)", s2: "Global box office, 2023", s3: "Netflix subscribers, end of 2024", s4: "Kazakhfilm studio founded", bn: "bn", mn: "m",
+    f_eyebrow: "Features", f_title: "What can you do here?",
+    c1t: "AI agent", c1p: "Recommends films to match your taste, classifies film news and produces statistics.",
+    c2t: "Chatbot", c2p: "Ask about a genre, mood or actor — the bot helps you choose a film.",
+    c3t: "Film table", c3p: "Search, sort, filter, add a film and export to CSV.",
+    c4t: "Film quiz", c4p: "Test your knowledge of film history in 10 questions.",
+    c5t: "Analytics", c5p: "Data and analysis on global box office, streaming and Kazakh cinema.",
+    c6t: "Google services", c6p: "Map, survey, sheet and slides, QR code and feedback.",
+    g_eyebrow: "AI gallery", g_title: "AI posters of film genres",
+    g_lead: "Each poster captures the mood of a genre. Images were generated as SVG vector graphics by the Claude AI model (Anthropic) and reviewed by hand. Click to enlarge.",
+    g1: "The silent era", g2: "Steppe epic", g3: "Science fiction", g4: "Noir & detective", g5: "Animation", g6: "Film festival",
+    m_eyebrow: "Multimedia", m_title: "AI trailer and AI soundtrack",
+    v_title: "🎞️ AI video: “World of Cinema” trailer",
+    v_note: "Script, frames and titles were made with AI (Claude) and assembled into a video with FFmpeg. Press ▶ to play.",
+    a_title: "🎵 AI music: “Screen Light”", a_note: "An ambient soundtrack synthesised by an algorithm written by AI (Python/NumPy). Sound never starts automatically.",
+    a_play: "▶ Play", a_stop: "■ Stop", a_vol: "Volume",
+    cta_t: "What shall we watch today?", cta_p: "Tell the AI agent your genre and mood — it will pick the best three of 23 films.", cta_b: "Run the agent →"
+  }
+};
+</script>
+<script src="js/layout.js"></script>
+<script>
+/* Галерея: lightbox */
+(function () {
+  const lb = document.getElementById("lightbox");
+  document.querySelectorAll(".gallery figure").forEach(f => f.addEventListener("click", () => {
+    lb.querySelector("img").src = f.querySelector("img").src;
+    lb.querySelector("p").textContent = f.querySelector("figcaption").textContent;
+    lb.classList.add("open");
+  }));
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  document.addEventListener("langchange", () => document.querySelectorAll(".gallery figure").forEach(f => f.querySelector("img").alt = "AI: " + f.querySelector("figcaption").textContent));
+})();
+
+/* AI-музыка ойнатқышы: тек пайдаланушы басқанда қосылады */
+(function () {
+  const a = document.getElementById("audio"), play = document.getElementById("aPlay"), stop = document.getElementById("aStop");
+  const prog = document.querySelector("#aProg span"), time = document.getElementById("aTime"), eq = document.getElementById("eq");
+  const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const label = () => {
+    const d = PAGES[getLang()] || {};
+    play.innerHTML = a.paused ? (getLang() === "kk" ? "▶ Ойнату" : d.a_play) : (getLang() === "kk" ? "❚❚ Кідірту" : (getLang() === "ru" ? "❚❚ Пауза" : "❚❚ Pause"));
+  };
+  a.volume = 0.7;
+  play.addEventListener("click", () => { a.paused ? a.play() : a.pause(); });
+  stop.addEventListener("click", () => { a.pause(); a.currentTime = 0; });
+  a.addEventListener("play", () => { eq.classList.add("on"); label(); });
+  a.addEventListener("pause", () => { eq.classList.remove("on"); label(); });
+  a.addEventListener("timeupdate", () => { prog.style.width = (a.currentTime / (a.duration || 1) * 100) + "%"; time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration || 0); });
+  document.getElementById("aProg").addEventListener("click", e => { const r = e.currentTarget.getBoundingClientRect(); a.currentTime = (e.clientX - r.left) / r.width * (a.duration || 0); });
+  document.getElementById("aVol").addEventListener("input", e => a.volume = e.target.value);
+  document.addEventListener("langchange", label);
+})();
+</script>
+</body>
+</html>

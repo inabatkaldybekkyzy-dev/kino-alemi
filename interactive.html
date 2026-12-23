@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интерактив — AI-агент, чат-бот, кесте, тест</title>
+  <meta name="description" content="Фильм ұсынатын AI-агент, кино чат-боты, фильмдердің динамикалық кестесі және кино-тест.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body data-page="interactive">
+<main id="main">
+  <section class="hero" style="padding-bottom:16px">
+    <div class="container">
+      <p class="eyebrow" data-i18n="eyebrow">Интерактивті бөлім</p>
+      <h1 data-i18n="title">AI-агент, чат-бот және құралдар</h1>
+      <p class="lead" data-i18n="lead">Барлық компоненттер браузерде жұмыс істейді. AI-агент пен чат-бот — оқу прототиптері: олар ереже мен ұпай жүйесіне негізделген алгоритмдер, ал Wikipedia агенті нақты ашық API-дан дерек алады.</p>
+      <div class="chips" style="margin-top:1rem">
+        <a class="chip" href="#agent" data-i18n="j1">🤖 AI-агент</a>
+        <a class="chip" href="#chat" data-i18n="j2">💬 Чат-бот</a>
+        <a class="chip" href="#table" data-i18n="j3">📊 Кесте</a>
+        <a class="chip" href="#quiz" data-i18n="j4">🎯 Тест</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI AGENT ===== -->
+  <section class="section" id="agent">
+    <div class="container">
+      <p class="eyebrow"><span data-i18n="a_eyebrow">AI-агент</span> <span class="badge-ai" data-i18n="proto">оқу прототипі</span></p>
+      <h2 data-i18n="a_title">«КиноАгент»: ұсыныс және жаңалықтар талдауы</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tp1" id="tb1" data-i18n="tab1">🎯 Фильм ұсыну</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp2" id="tb2" data-i18n="tab2">📰 Жаңалықтар агенті</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tp3" id="tb3" data-i18n="tab3">🌐 Wikipedia агенті (API)</button>
+      </div>
+
+      <!-- Tab 1: recommender -->
+      <div class="tabpanel card" role="tabpanel" id="tp1">
+        <p class="muted" data-i18n="r_intro">Талғамыңызды көрсетіңіз. Агент 23 фильмді жанр, көңіл-күй, уақыт және рейтинг бойынша ұпайлап, ең қолайлы үшеуін түсіндірмесімен ұсынады.</p>
+        <div class="field"><label data-i18n="r_genre">1. Жанрлар (бірнешеуін таңдауға болады)</label><div class="chips" id="rGenres"></div></div>
+        <div class="field"><label data-i18n="r_mood">2. Көңіл-күй</label><div class="chips" id="rMoods"></div></div>
+        <div class="grid grid-3">
+          <div class="field"><label for="rTime" data-i18n="r_time">3. Қанша уақытыңыз бар?</label>
+            <select id="rTime"><option value="0" data-i18n="t_any">Маңызды емес</option><option value="110" data-i18n="t_110">≤ 1 сағ 50 мин</option><option value="140" data-i18n="t_140">≤ 2 сағ 20 мин</option></select></div>
+          <div class="field"><label for="rOrigin" data-i18n="r_origin">4. Шығарылған жері</label>
+            <select id="rOrigin"><option value="any" data-i18n="o_any">Кез келген</option><option value="kz" data-i18n="o_kz">Тек қазақ киносы</option><option value="world" data-i18n="o_world">Шетелдік</option></select></div>
+          <div class="field"><label for="rMin"><span data-i18n="r_min">5. Ең төменгі рейтинг</span>: <b id="rMinV">6.0</b></label>
+            <input type="range" id="rMin" min="5" max="9" step="0.1" value="6" style="padding:0"></div>
+        </div>
+        <button class="btn" id="rRun" type="button" data-i18n="r_run">🤖 Агентті іске қосу</button>
+        <div class="agent-out" id="rOut" aria-live="polite"></div>
+      </div>
+
+      <!-- Tab 2: news agent -->
+      <div class="tabpanel card" role="tabpanel" id="tp2" hidden>
+        <p class="muted" data-i18n="n_intro">Агент кино жаңалықтарын жинап, санат бойынша жіктейді, әр жаңалықтың көңіл-күйін (позитив/негатив) бағалайды, трендтерді анықтап, қысқаша дайджест жазады. Жаңалықтар — оқу мақсатындағы ҮЛГІ деректер.</p>
+        <div class="grid grid-3">
+          <div class="field"><label for="nCat" data-i18n="n_cat">Санат</label><select id="nCat"></select></div>
+          <div class="field"><label for="nDays" data-i18n="n_days">Кезең</label>
+            <select id="nDays"><option value="7" data-i18n="d7">Соңғы 7 күн</option><option value="14" data-i18n="d14">Соңғы 14 күн</option><option value="30" selected data-i18n="d30">Соңғы 30 күн</option></select></div>
+          <div class="field" style="align-self:end"><button class="btn" id="nRun" type="button" data-i18n="n_run">📰 Талдау жасау</button></div>
+        </div>
+        <div class="agent-out" id="nOut" aria-live="polite"></div>
+      </div>
+
+      <!-- Tab 3: wikipedia agent -->
+      <div class="tabpanel card" role="tabpanel" id="tp3" hidden>
+        <p class="muted" data-i18n="w_intro">Фильм немесе актер атын жазыңыз. Агент Wikipedia ашық API-ынан (кілтсіз) мақала алып, жылдарды, кілт сөздерді табады және қысқаша талдау жасайды. Тіл интерфейс тілімен бірдей.</p>
+        <form id="wForm" class="chat-form" style="padding:0;border:0">
+          <input id="wQ" required placeholder="Мысалы: Қыз Жібек" data-i18n-ph="w_ph" aria-label="Wikipedia">
+          <button class="btn" type="submit" data-i18n="w_run">Іздеу</button>
+        </form>
+        <div class="chips" id="wSugg" style="margin-top:.6rem"></div>
+        <div class="agent-out" id="wOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHATBOT ===== -->
+  <section class="section section--alt" id="chat">
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow"><span data-i18n="c_eyebrow">AI-чат-бот</span> <span class="badge-ai" data-i18n="sim">оқу симуляциясы</span></p>
+        <h2 data-i18n="c_title">«КиноКеңесші» чат-боты</h2>
+        <p data-i18n="c_p1">Бот фильм таңдауға көмектеседі: жанр, көңіл-күй, қазақ киносы, Оскар немесе рейтингтер туралы сұраңыз. Фильм атын жазсаңыз, ол туралы мәлімет береді.</p>
+        <p class="notice" data-i18n="c_p2">⚠️ Бұл нақты нейрожелі емес: бот кілт сөздерді тану (intent matching) және фильмдер базасы бойынша жауап береді. Нақты AI қосу үшін API кілті серверде сақталуы керек — оны ашық кодқа жазуға болмайды.</p>
+        <p class="muted small" data-i18n="c_p3">Агент + чат-бот байланысы: чат-бот «ұсын» деген сұрауды алғанда, жоғарыдағы КиноАгенттің ұпайлау функциясын шақырады.</p>
+      </div>
+      <div class="chat" aria-label="Chatbot">
+        <div class="chat-head"><div class="av">K</div><div><b data-i18n="bot_name">КиноКеңесші</b><div class="small muted" data-i18n="online">онлайн · симуляция</div></div></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="typing" id="typing"></div>
+        <div class="chips chat-sugg" id="chatSugg"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatIn" autocomplete="off" placeholder="Хабарлама жазыңыз…" data-i18n-ph="c_ph" aria-label="Message">
+          <button class="btn" type="submit" aria-label="Send">➤</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DYNAMIC TABLE ===== -->
+  <section class="section" id="table">
+    <div class="container">
+      <p class="eyebrow" data-i18n="t_eyebrow">Динамикалық кесте</p>
+      <h2 data-i18n="t_title">Фильмдер базасы</h2>
+      <p class="muted" data-i18n="t_p">Іздеу, баған атауын басып сұрыптау, жанр мен ел бойынша сүзгілеу, жаңа фильм қосу, жою және CSV-файлға экспорттау. Қосылған фильмдер браузерде (localStorage) сақталады.</p>
+      <div class="table-tools">
+        <div><label for="tSearch" data-i18n="t_search">Іздеу</label><input id="tSearch" type="search" placeholder="Атауы немесе режиссер…" data-i18n-ph="t_search_ph"></div>
+        <div><label for="tGenre" data-i18n="t_genre">Жанр</label><select id="tGenre"></select></div>
+        <div><label for="tCountry" data-i18n="t_country">Ел</label><select id="tCountry"></select></div>
+        <div style="flex:0 0 auto"><button class="btn btn--ghost" id="tExport" type="button" data-i18n="t_export">⬇ CSV</button></div>
+      </div>
+      <p class="small muted" id="tCount"></p>
+      <div class="table-wrap">
+        <table id="filmTable">
+          <thead><tr>
+            <th data-k="title" data-i18n="th1">Атауы</th><th data-k="y" data-i18n="th2">Жылы</th><th data-k="g" data-i18n="th3">Жанр</th>
+            <th data-k="c" data-i18n="th4">Ел</th><th data-k="d" data-i18n="th5">Режиссер</th><th data-k="m" data-i18n="th6">Мин</th>
+            <th data-k="r" data-i18n="th7">IMDb ★</th><th aria-label="Delete"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <form class="add-form card" id="addForm" novalidate>
+        <div><label for="fT" data-i18n="th1">Атауы</label><input id="fT" required></div>
+        <div><label for="fY" data-i18n="th2">Жылы</label><input id="fY" type="number" min="1895" max="2030" required></div>
+        <div><label for="fG" data-i18n="th3">Жанр</label><select id="fG"></select></div>
+        <div><label for="fC" data-i18n="th4">Ел</label><select id="fC"></select></div>
+        <div><label for="fD" data-i18n="th5">Режиссер</label><input id="fD" required></div>
+        <div><label for="fR">IMDb ★</label><input id="fR" type="number" min="1" max="10" step="0.1" required></div>
+        <button class="btn" type="submit" data-i18n="t_add">＋ Қосу</button>
+      </form>
+      <p class="small" id="addMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="section section--alt" id="quiz">
+    <div class="container" style="max-width:760px">
+      <p class="eyebrow" data-i18n="q_eyebrow">Интерактивті құрал</p>
+      <h2 data-i18n="q_title">Кино-тест: 10 сұрақ</h2>
+      <div class="card" id="quizBox" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script>
+window.PAGE_TITLE = { kk: "Интерактив — AI-агент, чат-бот, кесте, тест", ru: "Интерактив — AI-агент, чат-бот, таблица, тест", en: "Interactive — AI agent, chatbot, table, quiz" };
+window.PAGES = {
+  ru: {
+    eyebrow: "Интерактивный раздел", title: "AI-агент, чат-бот и инструменты",
+    lead: "Все компоненты работают в браузере. AI-агент и чат-бот — учебные прототипы: алгоритмы на правилах и баллах, а Wikipedia-агент получает данные из реального открытого API.",
+    j1: "🤖 AI-агент", j2: "💬 Чат-бот", j3: "📊 Таблица", j4: "🎯 Тест",
+    a_eyebrow: "AI-агент", proto: "учебный прототип", a_title: "«КиноАгент»: рекомендации и анализ новостей",
+    tab1: "🎯 Подбор фильма", tab2: "📰 Агент новостей", tab3: "🌐 Wikipedia-агент (API)",
+    r_intro: "Укажите свои предпочтения. Агент оценит 23 фильма по жанру, настроению, времени и рейтингу и предложит три лучших с объяснением.",
+    r_genre: "1. Жанры (можно несколько)", r_mood: "2. Настроение", r_time: "3. Сколько у вас времени?", t_any: "Неважно", t_110: "≤ 1 ч 50 мин", t_140: "≤ 2 ч 20 мин",
+    r_origin: "4. Происхождение", o_any: "Любое", o_kz: "Только казахское кино", o_world: "Зарубежное", r_min: "5. Минимальный рейтинг", r_run: "🤖 Запустить агента",
+    n_intro: "Агент собирает новости кино, классифицирует их по категориям, оценивает тональность (позитив/негатив), выявляет тренды и пишет краткий дайджест. Новости — УЧЕБНЫЕ примерные данные.",
+    n_cat: "Категория", n_days: "Период", d7: "Последние 7 дней", d14: "Последние 14 дней", d30: "Последние 30 дней", n_run: "📰 Анализировать",
+    w_intro: "Введите название фильма или имя актёра. Агент получит статью из открытого API Wikipedia (без ключа), найдёт годы и ключевые слова и сделает краткий анализ. Язык совпадает с языком интерфейса.",
+    w_ph: "Например: Кыз Жибек", w_run: "Искать",
+    c_eyebrow: "AI-чат-бот", sim: "учебная симуляция", c_title: "Чат-бот «КиноСоветник»",
+    c_p1: "Бот помогает выбрать фильм: спросите про жанр, настроение, казахское кино, «Оскар» или рейтинги. Напишите название фильма — получите информацию о нём.",
+    c_p2: "⚠️ Это не настоящая нейросеть: бот отвечает с помощью распознавания ключевых слов (intent matching) и базы фильмов. Для подключения настоящего AI ключ API должен храниться на сервере — его нельзя писать в открытый код.",
+    c_p3: "Связь агента и чат-бота: получив запрос «посоветуй», чат-бот вызывает функцию оценки КиноАгента.",
+    bot_name: "КиноСоветник", online: "онлайн · симуляция", c_ph: "Напишите сообщение…",
+    t_eyebrow: "Динамическая таблица", t_title: "База фильмов",
+    t_p: "Поиск, сортировка по клику на заголовок, фильтр по жанру и стране, добавление, удаление и экспорт в CSV. Добавленные фильмы сохраняются в браузере (localStorage).",
+    t_search: "Поиск", t_search_ph: "Название или режиссёр…", t_genre: "Жанр", t_country: "Страна", t_export: "⬇ CSV",
+    th1: "Название", th2: "Год", th3: "Жанр", th4: "Страна", th5: "Режиссёр", th6: "Мин", th7: "IMDb ★", t_add: "＋ Добавить",
+    q_eyebrow: "Интерактивный инструмент", q_title: "Кино-тест: 10 вопросов"
+  },
+  en: {
+    eyebrow: "Interactive section", title: "AI agent, chatbot and tools",
+    lead: "Everything runs in your browser. The AI agent and chatbot are study prototypes built on rules and scoring; the Wikipedia agent pulls data from a real public API.",
+    j1: "🤖 AI agent", j2: "💬 Chatbot", j3: "📊 Table", j4: "🎯 Quiz",
+    a_eyebrow: "AI agent", proto: "study prototype", a_title: "“CineAgent”: recommendations and news analysis",
+    tab1: "🎯 Recommend a film", tab2: "📰 News agent", tab3: "🌐 Wikipedia agent (API)",
+    r_intro: "Tell us your preferences. The agent scores 23 films by genre, mood, time and rating and recommends the top three with an explanation.",
+    r_genre: "1. Genres (pick several)", r_mood: "2. Mood", r_time: "3. How much time do you have?", t_any: "Doesn't matter", t_110: "≤ 1 h 50 min", t_140: "≤ 2 h 20 min",
+    r_origin: "4. Origin", o_any: "Any", o_kz: "Kazakh films only", o_world: "International", r_min: "5. Minimum rating", r_run: "🤖 Run the agent",
+    n_intro: "The agent collects film news, classifies it by category, scores each item's sentiment, detects trends and writes a short digest. The news items are SAMPLE data for study purposes.",
+    n_cat: "Category", n_days: "Period", d7: "Last 7 days", d14: "Last 14 days", d30: "Last 30 days", n_run: "📰 Analyse",
+    w_intro: "Type a film or actor name. The agent fetches the article from the public Wikipedia API (no key), finds years and keywords, and gives a short analysis. Language follows the interface.",
+    w_ph: "e.g. Kyz Zhibek", w_run: "Search",
+    c_eyebrow: "AI chatbot", sim: "study simulation", c_title: "“CineAdvisor” chatbot",
+    c_p1: "The bot helps you pick a film: ask about a genre, mood, Kazakh cinema, the Oscars or ratings. Type a film title to get details.",
+    c_p2: "⚠️ This is not a real neural network: the bot answers using keyword intent matching and the film database. A real AI would need an API key stored on a server — it must never be written into public code.",
+    c_p3: "Agent + chatbot: when you ask the chatbot to “recommend”, it calls the CineAgent scoring function.",
+    bot_name: "CineAdvisor", online: "online · simulation", c_ph: "Type a message…",
+    t_eyebrow: "Dynamic table", t_title: "Film database",
+    t_p: "Search, click a header to sort, filter by genre and country, add and delete films, export to CSV. Added films are saved in your browser (localStorage).",
+    t_search: "Search", t_search_ph: "Title or director…", t_genre: "Genre", t_country: "Country", t_export: "⬇ CSV",
+    th1: "Title", th2: "Year", th3: "Genre", th4: "Country", th5: "Director", th6: "Min", th7: "IMDb ★", t_add: "＋ Add",
+    q_eyebrow: "Interactive tool", q_title: "Film quiz: 10 questions"
+  }
+};
+</script>
+<script src="js/layout.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/table.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a6b"/><stop offset=".55" stop-color="#e2774a"/><stop offset=".75" stop-color="#f5c06b"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#s)"/>
+<circle cx="300" cy="470" r="110" fill="#ffd98a" opacity=".95"/>
+<path d="M0 520 Q150 470 300 510 T600 500 V800 H0z" fill="#7a3f2a"/>
+<path d="M0 580 Q200 540 360 580 T600 570 V800 H0z" fill="#4c2519"/>
+<path d="M0 650 Q250 620 600 660 V800 H0z" fill="#2a130d"/>
+<g fill="#2a130d" transform="translate(250 430)">
+<path d="M20 90 q10 -40 40 -45 l25 -30 l6 12 l-10 18 q30 5 40 40 l8 55 h-10 l-10 -45 l-30 10 l-8 40 h-10 l2 -45 q-30 -5 -40 -10 l-6 50 h-10z"/>
+<path d="M58 40 l-4 -38 q6 -10 14 0 l2 30z"/>
+<circle cx="61" cy="-6" r="8"/>
+<path d="M55 -14 l12 0 l-6 -10z"/>
+</g>
+<g stroke="#2a130d" stroke-width="2.5" fill="none" opacity=".8"><path d="M80 140 q12 -10 24 0 q12 -10 24 0"/><path d="M450 200 q9 -8 18 0 q9 -8 18 0"/></g>
+<text x="300" y="120" font-family="Montserrat,Arial" font-weight="800" font-size="54" fill="#fff" text-anchor="middle" letter-spacing="3">ДАЛА</text>
+<text x="300" y="165" font-family="Montserrat,Arial" font-weight="600" font-size="22" fill="#ffd98a" text-anchor="middle" letter-spacing="12">ЭПОСЫ</text>
+<text x="300" y="750" font-family="Montserrat,Arial" font-size="16" fill="#f5c06b" text-anchor="middle" letter-spacing="4">ТАРИХИ · ШЫТЫРМАН</text>
+</svg>

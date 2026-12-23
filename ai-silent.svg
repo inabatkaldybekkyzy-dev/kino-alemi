@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<defs><radialGradient id="v" cx=".5" cy=".45" r=".7"><stop offset=".5" stop-color="#e9e1d2"/><stop offset="1" stop-color="#6b6253"/></radialGradient></defs>
+<rect width="600" height="800" fill="url(#v)"/>
+<rect x="40" y="40" width="520" height="720" fill="none" stroke="#2b261f" stroke-width="6"/>
+<rect x="56" y="56" width="488" height="688" fill="none" stroke="#2b261f" stroke-width="1.5"/>
+<circle cx="300" cy="330" r="150" fill="#2b261f"/>
+<rect x="225" y="160" width="150" height="70" rx="8" fill="#2b261f"/><rect x="190" y="222" width="220" height="16" rx="6" fill="#2b261f"/>
+<ellipse cx="300" cy="330" rx="118" ry="128" fill="#e9e1d2"/>
+<circle cx="258" cy="305" r="12" fill="#2b261f"/><circle cx="342" cy="305" r="12" fill="#2b261f"/>
+<path d="M262 385 q38 -22 76 0 q-38 10 -76 0z" fill="#2b261f"/>
+<path d="M270 410 q30 18 60 0" stroke="#2b261f" stroke-width="5" fill="none"/>
+<path d="M330 470 l50 150 M270 470 l-50 150" stroke="#2b261f" stroke-width="10"/>
+<path d="M380 620 q40 -10 60 20" stroke="#2b261f" stroke-width="8" fill="none"/>
+<g stroke="#2b261f" stroke-width="1" opacity=".35"><path d="M120 60v680"/><path d="M470 60v680"/><path d="M330 60v240"/></g>
+<text x="300" y="690" font-family="Georgia,serif" font-style="italic" font-size="46" fill="#2b261f" text-anchor="middle">Үнсіз кино</text>
+<text x="300" y="725" font-family="Georgia,serif" font-size="18" fill="#2b261f" text-anchor="middle" letter-spacing="6">1895 · 1927</text>
+</svg>
